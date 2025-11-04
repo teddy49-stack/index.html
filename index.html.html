@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>African Adventures</title>
+    <style>
+      /* GLOBAL STYLES */
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background-color: #f9fafb;
+        color: #333;
+      }
+
+      /* NAVIGATION BAR */
+      nav {
+        background: linear-gradient(90deg, #0e3b23, #14532d);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 25px;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      nav div {
+        font-size: 1.3em;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #facc15;
+      }
+
+      /* HERO SECTION */
+      header {
+        background-image: "giraffe.jpg";
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        color: white;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-top: 60px;
+        position: relative;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      header h1,
+      header p {
+        position: relative;
+        z-index: 1;
+      }
+
+      header h1 {
+        font-size: 3em;
+        color: #facc15;
+        animation: fadeInDown 1.5s;
+      }
+
+      header p {
+        font-size: 1.2em;
+        max-width: 600px;
+        margin: 10px auto;
+        animation: fadeInUp 2s;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* SEARCH BOX */
+      .search-box {
+        background: white;
+        padding: 20px;
+        max-width: 850px;
+        margin: -40px auto 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+      }
+
+      .search-box select,
+      .search-box input,
+      .search-box button {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        font-size: 15px;
+      }
+
+      .search-box button {
+        background-color: #14532d;
+        color: white;
+        border: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .search-box button:hover {
+        background-color: #0e3b23;
+      }
+
+      /* TRIPS SECTION */
+      .trips {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .trips h2 {
+        color: #14532d;
+        margin-bottom: 25px;
+        font-size: 2em;
+      }
+
+      .trip-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin: 20px;
+        display: inline-block;
+        width: 300px;
+        vertical-align: top;
+        transition: transform 0.3s;
+      }
+
+      .trip-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .trip-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .trip-card h3 {
+        color: #0e3b23;
+        font-size: 1.3em;
+        margin: 10px 0 5px;
+      }
+
+      .trip-card p {
+        color: #666;
+        font-size: 0.95em;
+        margin-bottom: 10px;
+      }
+
+      .trip-card button {
+        background-color: #facc15;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        color: #333;
+        transition: 0.3s;
+        margin-bottom: 15px;
+      }
+
+      .trip-card button:hover {
+        background-color: #fbbf24;
+      }
+
+      /* ABOUT & CONTACT SECTIONS */
+      section {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      section h2 {
+        color: #14532d;
+        text-align: center;
+      }
+
+      form input,
+      form textarea {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-family: "Poppins", sans-serif;
+      }
+
+      form button {
+        background-color: #14532d;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      form button:hover {
+        background-color: #0e3b23;
+      }
+
+      /* FOOTER */
+      footer {
+        background: linear-gradient(90deg, #0e3b23, #14532d);
+        color: white;
+        text-align: center;
+        padding: 25px;
+        margin-top: 50px;
+        font-size: 0.9em;
+      }
+
+      footer p {
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+    <nav>
+      <div>🌍 African Adventures</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#trips">Trips</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header>
+      <h1>Discover the Magic of East Africa</h1>
+      <p>
+        Journey through Uganda, Kenya, Tanzania, and Rwanda. Witness gorillas,
+        wildlife, and vibrant cultures with expert local guides.
+      </p>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <form>
+        <select>
+          <option>Uganda</option>
+          <option>Kenya</option>
+          <option>Tanzania</option>
+          <option>Rwanda</option>
+        </select>
+        <input type="date" />
+        <input type="number" placeholder="Number of People" min="1" />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <!-- TRIPS -->
+    <div class="trips" id="trips">
+      <h2>Popular Safari Packages</h2>
+      <div class="trip-card">
+        <img src="elephant.jpg" />
+        <h3>Gorilla Trekking - Uganda</h3>
+        <p>Explore Bwindi Impenetrable Forest and meet the mountain gorillas.</p>
+        <button>Book Now</button>
+      </div>
+      <div class="trip-card">
+        <img src="people.jpg"/>
+        <h3>Serengeti Safari - Tanzania</h3>
+        <p>Witness the Great Migration and the Big Five in Serengeti National Park.</p>
+        <button>Book Now</button>
+      </div>
+      <div class="trip-card">
+        <img src="falls.jpg" />
+        <h3>Maasai Mara Adventure - Kenya</h3>
+        <p>Experience the iconic Mara savannah and Maasai culture.</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        African Adventures is your trusted travel partner for unforgettable safari experiences across East Africa.
+        With local expertise, certified guides, and customized packages, we ensure every journey is filled with discovery,
+        comfort, and authentic African hospitality.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2025 African Adventures. All Rights Reserved.</p>
+      <p>Follow us on Instagram | Facebook | Twitter</p>
+    </footer>
+  </body>
+</html>
